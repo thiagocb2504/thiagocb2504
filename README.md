@@ -11,7 +11,19 @@
 
 <br/>
 
-<img src="assets/terminal.svg" alt="Terminal: sou o Thiago Brito, dev fullstack em Brasília. Hoje sou estagiário de desenvolvimento na CDS Solutions, onde integro as APIs do Cora, Itaú, Santander e C6 Bank, e curso ADS na Católica de Brasília. Stack: Java, Spring Boot, Python, TypeScript, React, Next.js, Angular, PostgreSQL, MySQL, MongoDB, Docker e Linux. Abaixo, meus commits mais recentes." width="100%" />
+<a href="https://thiagobrito.is-a.dev/#terminal"><img src="assets/terminal.svg" alt="Terminal: sou o Thiago Brito, dev fullstack em Brasília. Hoje sou estagiário de desenvolvimento na CDS Solutions, onde integro as APIs do Cora, Itaú, Santander e C6 Bank, e curso ADS na Católica de Brasília. Stack: Java, Spring Boot, Python, TypeScript, React, Next.js, Angular, PostgreSQL, MySQL, MongoDB, Docker e Linux. Abaixo, meus commits mais recentes." width="100%" /></a>
+
+<p align="center">
+  <sub>Quer mexer no terminal de verdade? Clique nele ou num comando abaixo: ele abre no meu portfólio, já rodando o comando, e dá para continuar digitando.</sub>
+</p>
+
+<p align="center">
+  <a href="https://thiagobrito.is-a.dev/#terminal=whoami"><img src="assets/comandos/whoami.svg" alt="$ whoami" height="40" /></a>
+  <a href="https://thiagobrito.is-a.dev/#terminal=projetos"><img src="assets/comandos/projetos.svg" alt="$ projetos" height="40" /></a>
+  <a href="https://thiagobrito.is-a.dev/#terminal=experiencia"><img src="assets/comandos/experiencia.svg" alt="$ experiencia" height="40" /></a>
+  <a href="https://thiagobrito.is-a.dev/#terminal=stack"><img src="assets/comandos/stack.svg" alt="$ stack" height="40" /></a>
+  <a href="https://thiagobrito.is-a.dev/#terminal=contato"><img src="assets/comandos/contato.svg" alt="$ contato" height="40" /></a>
+</p>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=java,spring,python,ts,react,nextjs,angular,postgres,mongodb,docker,linux,git&theme=dark" alt="Java, Spring, Python, TypeScript, React, Next.js, Angular, PostgreSQL, MongoDB, Docker, Linux e Git" />

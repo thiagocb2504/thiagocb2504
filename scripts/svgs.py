@@ -201,7 +201,31 @@ def card(p: dict) -> str:
 """
 
 
+COMANDOS = ["whoami", "projetos", "experiencia", "stack", "contato"]
+
+
+def comando(nome: str) -> str:
+    """Botão com cara de comando; no README, cada um abre o terminal do portfólio rodando o comando."""
+    texto = f"$ {nome}"
+    largura, altura = len(texto) * 9 + 64, 40
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largura} {altura}" width="{largura}" height="{altura}" role="img" aria-label="rodar {nome}">
+  <style>
+    .seta {{ animation: piscar 1.4s steps(1) infinite; }}
+    @keyframes piscar {{ 50% {{ opacity: .2; }} }}
+  </style>
+  <rect x="1" y="1" width="{largura - 2}" height="{altura - 2}" rx="8" fill="{PAPEL}" stroke="{DESTAQUE}" stroke-opacity=".55" stroke-width="1.5"/>
+  <g font-family="{MONO}" font-size="15">
+    <text x="18" y="25.5" fill="{DESTAQUE}" textLength="{len(texto) * 9}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ <tspan fill="{TINTA}">{escape(nome)}</tspan></text>
+    <text class="seta" x="{largura - 18}" y="25.5" fill="{DESTAQUE}" text-anchor="end">↵</text>
+  </g>
+</svg>
+"""
+
+
 def main() -> None:
+    (ASSETS / "comandos").mkdir(parents=True, exist_ok=True)
+    for nome in COMANDOS:
+        (ASSETS / "comandos" / f"{nome}.svg").write_text(comando(nome), encoding="utf-8")
     (ASSETS / "cards").mkdir(parents=True, exist_ok=True)
     (ASSETS / "banner.svg").write_text(banner(), encoding="utf-8")
     for p in PROJETOS:

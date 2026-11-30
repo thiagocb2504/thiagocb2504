@@ -22,6 +22,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
           SETTING_JSON: .github/3d/vermelho.json
+      - name: Animar com a onda vermelha
+        run: python3 scripts/animar_3d.py profile-3d-contrib/profile-vermelho.svg
       - name: Salvar
         run: |
           git config user.name "github-actions[bot]"
