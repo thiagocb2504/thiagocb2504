@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Thiago Brito, desenvolvedor fullstack em Brasília">
+  <title>Thiago Brito · desenvolvedor fullstack</title>
+  <defs>
+    <radialGradient id="luz" cx="50%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#ff0000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff0000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#2a2222" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="desbota" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="mascara-grade"><rect width="1200" height="300" fill="url(#desbota)"/></mask>
+    <filter id="eletrico" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.09" numOctaves="2" seed="3" result="ruido">
+        <animate attributeName="baseFrequency" dur="0.9s" repeatCount="indefinite" calcMode="discrete"
+          values="0.02 0.09;0.03 0.07;0.015 0.1;0.025 0.08;0.035 0.06;0.018 0.11"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="brilho" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    .neon { animation: piscar 5s infinite; }
+    @keyframes piscar {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: .35; }
+    }
+    .cursor { animation: cursor 1s steps(1) infinite; }
+    @keyframes cursor { 50% { opacity: 0; } }
+    .varredura { animation: varrer 6s linear infinite; }
+    @keyframes varrer { from { transform: translateY(-20px); } to { transform: translateY(320px); } }
+    .entrar { opacity: 0; animation: entrar .9s ease-out .3s forwards; }
+    @keyframes entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  </style>
+
+  <rect width="1200" height="300" rx="18" fill="#0b0909"/>
+  <rect width="1200" height="300" rx="18" fill="url(#grade)" mask="url(#mascara-grade)" opacity=".7"/>
+  <rect width="1200" height="300" rx="18" fill="url(#luz)"/>
+  <rect class="varredura" x="0" y="0" width="1200" height="2" fill="#ff3b3b" opacity=".08"/>
+
+  <g font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" letter-spacing="1.5">
+    <text x="40" y="44" fill="#b9aea8"><tspan fill="#ff3b3b">●</tspan> ~/thiagocb2504</text>
+    <text x="1160" y="44" fill="#b9aea8" text-anchor="end">estagiário @ cds solutions</text>
+    <text x="44" y="262" fill="#b9aea8" opacity=".7">brasília, df · utc−3</text>
+    <text x="1156" y="262" fill="#b9aea8" opacity=".7" text-anchor="end">thiagobrito.is-a.dev</text>
+  </g>
+  <g fill="none" stroke="#ff3b3b" stroke-width="2" opacity=".8">
+    <path d="M22 70 V22 H70"/><path d="M1130 22 H1178 V70"/>
+    <path d="M22 230 V278 H70"/><path d="M1130 278 H1178 V230"/>
+  </g>
+
+  <g class="entrar" font-family="'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-style="italic" font-size="124" text-anchor="middle">
+    <text class="neon" x="600" y="178" fill="none" stroke="#ff0000" stroke-width="4" filter="url(#brilho)" opacity=".9">Thiago Brito</text>
+    <text x="600" y="178" fill="none" stroke="#ff3b3b" stroke-width="1.6" filter="url(#eletrico)">Thiago Brito</text>
+    <text x="600" y="178" fill="#f2ebe6">Thiago Brito</text>
+  </g>
+
+  <g class="entrar" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" letter-spacing="5" fill="#b9aea8">
+    <text x="600" y="228" text-anchor="middle">DESENVOLVEDOR FULLSTACK<tspan fill="#ff3b3b" class="cursor"> ▌</tspan></text>
+  </g>
+
+  <circle r="2.2" fill="#ff3b3b" filter="url(#brilho)" opacity="0"><animateMotion path="M300 150 q40 -60 90 -20" dur="1.6s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="0.0s" repeatCount="indefinite"/></circle><circle r="2.2" fill="#ff3b3b" filter="url(#brilho)" opacity="0"><animateMotion path="M880 120 q50 30 30 80" dur="1.6s" begin="0.55s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="0.55s" repeatCount="indefinite"/></circle><circle r="2.2" fill="#ff3b3b" filter="url(#brilho)" opacity="0"><animateMotion path="M420 210 q-30 40 -80 30" dur="1.6s" begin="1.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="1.1s" repeatCount="indefinite"/></circle><circle r="2.2" fill="#ff3b3b" filter="url(#brilho)" opacity="0"><animateMotion path="M760 220 q40 30 90 0" dur="1.6s" begin="1.6500000000000001s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="1.6500000000000001s" repeatCount="indefinite"/></circle><circle r="2.2" fill="#ff3b3b" filter="url(#brilho)" opacity="0"><animateMotion path="M600 90 q30 -40 70 -30" dur="1.6s" begin="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="2.2s" repeatCount="indefinite"/></circle><circle r="2.2" fill="#ff3b3b" filter="url(#brilho)" opacity="0"><animateMotion path="M520 200 q20 50 -20 70" dur="1.6s" begin="2.75s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.6s" begin="2.75s" repeatCount="indefinite"/></circle>
+</svg>

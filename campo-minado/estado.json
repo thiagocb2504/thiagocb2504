@@ -1,0 +1,12 @@
+{
+ "partida": 1,
+ "status": "novo",
+ "minas": [],
+ "abertas": [],
+ "explosao": null,
+ "jogadas": [],
+ "placar": {
+  "vitorias": 0,
+  "derrotas": 0
+ }
+}

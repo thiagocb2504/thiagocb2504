@@ -1,0 +1,51 @@
+name: Campo Minado
+
+# Cada casa do tabuleiro no README abre uma issue "campo-minado|abrir|C4".
+# Este workflow aplica a jogada, atualiza o README, responde e fecha a issue.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  jogar:
+    if: startsWith(github.event.issue.title, 'campo-minado|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Aplicar a jogada
+        env:
+          TITULO: ${{ github.event.issue.title }}
+          USUARIO: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Se duas pessoas jogarem ao mesmo tempo, o push de uma falha:
+          # nesse caso pega o estado novo e aplica a jogada de novo.
+          for tentativa in 1 2 3 4 5; do
+            git fetch -q origin main
+            git checkout -q -B main origin/main
+            git checkout -q -- .
+            python3 scripts/campo_minado.py jogar
+            git add README.md campo-minado/estado.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "campo minado: jogada de $USUARIO"
+            git push -q origin HEAD:main && exit 0
+            sleep $((tentativa * 3))
+          done
+          exit 1
+      - name: Responder e fechar a issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          [ -f campo-minado/resposta.md ] || echo "Algo deu errado com essa jogada. Tente de novo pelo meu perfil!" > campo-minado/resposta.md
+          gh issue comment "$NUMERO" --repo "$GITHUB_REPOSITORY" --body-file campo-minado/resposta.md
+          gh issue close "$NUMERO" --repo "$GITHUB_REPOSITORY"
