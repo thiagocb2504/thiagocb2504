@@ -7,7 +7,7 @@
 <a href="https://thiagobrito.is-a.dev"><img src="https://img.shields.io/badge/Portf%C3%B3lio-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfólio" /></a>
 <a href="https://www.linkedin.com/in/thiago-da-costa-brito/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:thiagodacostab2504@gmail.com"><img src="https://img.shields.io/badge/E--mail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="E-mail" /></a>
-<a href="https://thiagobrito.is-a.dev/assets/CV_TI_THIAGO_BRITO.pdf"><img src="https://img.shields.io/badge/Curr%C3%ADculo-PDF-555555?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Currículo em PDF" /></a>
+<a href="https://thiagobrito.is-a.dev/assets/CV_TI_THIAGO_BRITO.pdf"><img src="https://img.shields.io/badge/Curr%C3%ADculo_PDF-555555?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Currículo em PDF" /></a>
 
 </div>
 
