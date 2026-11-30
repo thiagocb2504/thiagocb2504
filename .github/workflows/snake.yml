@@ -20,7 +20,9 @@ jobs:
         uses: Platane/snk@v3
         with:
           github_user_name: thiagocb2504
-          outputs: dist/snake.svg
+          outputs: |
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
 
       - name: Upload to output branch
         run: |
@@ -28,7 +30,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git fetch
           git switch output || git switch -c output
-          cp dist/snake.svg snake.svg
-          git add snake.svg
+          cp dist/snake.svg dist/snake-dark.svg .
+          git add snake.svg snake-dark.svg
           git commit -m "update snake" || echo "No changes"
           git push origin output
