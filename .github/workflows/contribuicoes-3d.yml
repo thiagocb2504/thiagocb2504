@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: commits-no-perfil
+  group: grafico-3d
   cancel-in-progress: false
 
 jobs:

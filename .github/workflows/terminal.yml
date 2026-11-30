@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: commits-no-perfil
+  group: terminal
   cancel-in-progress: false
 
 jobs:
