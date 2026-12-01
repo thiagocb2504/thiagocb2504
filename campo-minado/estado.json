@@ -50,6 +50,10 @@
   ],
   [
    0,
+   1
+  ],
+  [
+   0,
    4
   ],
   [
@@ -183,6 +187,11 @@
  ],
  "explosao": null,
  "jogadas": [
+  {
+   "usuario": "thiagobritocds",
+   "casa": "B1",
+   "quando": "2026-12-01T13:49:57+00:00"
+  },
   {
    "usuario": "thiagocb2504",
    "casa": "A1",
