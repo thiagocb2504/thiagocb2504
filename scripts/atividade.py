@@ -1,4 +1,4 @@
-"""Desenha a atividade do GitHub no mesmo traço do retrato: cada linha é um dia da semana e engorda onde houve mais contribuições.
+"""Desenha a atividade do GitHub: cada linha é um dia da semana e engorda onde houve mais contribuições.
 
 Roda duas vezes por dia no GitHub Actions (.github/workflows/atividade.yml). Local: GITHUB_TOKEN=... python3 scripts/atividade.py
 """
@@ -8,7 +8,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
-from estilo import APOIO, BORDA, FUNDO, LIMA, TEXTO, fontes, salvar
+from estilo import APOIO, CREME, FIO, PRETO, VINHO, fontes, salvar
 
 USUARIO = "thiagocb2504"
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
@@ -70,7 +70,7 @@ def main() -> None:
     for i, semana in enumerate(semanas):
         mes = date.fromisoformat(semana["firstDay"]).month
         if mes != anterior and anterior is not None and i < len(semanas) - 2:
-            rotulos.append(f'<path d="M{X0 + i * passo:.1f} {Y0 - 8}V{altura_grafico + 6}" stroke="{BORDA}"/><text x="{X0 + i * passo + 6:.1f}" y="{altura_grafico + 22}">{MESES[mes - 1]}</text>')
+            rotulos.append(f'<path d="M{X0 + i * passo:.1f} {Y0 - 8}V{altura_grafico + 6}" stroke="{FIO}"/><text x="{X0 + i * passo + 6:.1f}" y="{altura_grafico + 22}">{MESES[mes - 1]}</text>')
         anterior = mes
 
     commits = []
@@ -83,24 +83,24 @@ def main() -> None:
                 quando = datetime.fromisoformat(c["committedDate"].replace("Z", "+00:00")).astimezone(BRASILIA)
                 commits.append((quando, repo["name"], c["messageHeadline"]))
     commits.sort(reverse=True)
-    y = altura_grafico + 84
-    lista = [f'<text class="m" x="48" y="{y - 14}" font-size="16" fill="{APOIO}">Últimos commits</text>']
+    y = altura_grafico + 92
+    lista = [f'<text class="a" x="48" y="{y - 14}" font-size="26" fill="{VINHO}">ÚLTIMOS COMMITS</text>']
     for quando, repo, mensagem in commits[:4]:
-        curta = mensagem if len(mensagem) <= 74 else mensagem[:73].rstrip() + "…"
+        curta = mensagem if len(mensagem) <= 70 else mensagem[:69].rstrip() + "…"
         lista.append(
-            f'<path d="M48 {y}H1232" stroke="{BORDA}"/><text class="m" x="48" y="{y + 31}" font-size="16" fill="{APOIO}">{quando.day:02d} {MESES[quando.month - 1]}</text>'
-            f'<text class="g" x="{X0 + 22}" y="{y + 32}" font-size="19" font-weight="500" fill="{TEXTO}">{escape(repo)}</text>'
-            f'<text class="g" x="470" y="{y + 32}" font-size="18" fill="{APOIO}">{escape(curta)}</text>'
+            f'<path d="M48 {y}H1232" stroke="{PRETO}" stroke-width="1.5"/><text class="n" x="48" y="{y + 32}" font-size="20" fill="{APOIO}">{quando.day:02d} {MESES[quando.month - 1]}</text>'
+            f'<text class="n" x="{X0 + 22}" y="{y + 32}" font-size="21" font-weight="650" fill="{PRETO}">{escape(repo)}</text>'
+            f'<text class="n" x="512" y="{y + 32}" font-size="20" fill="{PRETO}">{escape(curta)}</text>'
         )
         y += 48
-    estilo = fontes("Grotesk", "Plex") + ".l{animation:abre 1.6s cubic-bezier(.2,.8,.2,1) both}@keyframes abre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}"
+    estilo = fontes("Anton", "Newsreader") + ".l{animation:abre 1.6s cubic-bezier(.2,.8,.2,1) both}@keyframes abre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}"
     total = f"{calendario['totalContributions']:,}".replace(",", ".")
-    altura = y + 28
+    altura = y + 20
     corpo = (
-        f'<rect width="{L}" height="{altura}" fill="{FUNDO}"/>'
-        f'<text class="g" x="46" y="98" font-size="72" font-weight="700" letter-spacing="-3" fill="{TEXTO}">{total}<tspan fill="{LIMA}">.</tspan></text>'
-        f'<text class="m" x="1232" y="96" font-size="16" text-anchor="end" fill="{APOIO}">contribuições nos últimos 12 meses</text>'
-        f'<g class="m" font-size="14" fill="{APOIO}">{nomes}{"".join(rotulos)}</g><g fill="{LIMA}">{desenho}</g>{"".join(lista)}'
+        f'<rect width="{L}" height="{altura}" fill="{CREME}"/>'
+        f'<text class="a" x="45" y="112" font-size="92" fill="{VINHO}">{total}</text>'
+        f'<text class="n" x="1232" y="110" font-size="24" text-anchor="end" fill="{PRETO}">contribuições nos últimos 12 meses</text>'
+        f'<g class="n" font-size="18" fill="{APOIO}">{nomes}{"".join(rotulos)}</g><g fill="{VINHO}">{desenho}</g>{"".join(lista)}'
     )
     salvar("atividade.svg", L, altura, f"{total} contribuições no GitHub nos últimos 12 meses", estilo, corpo)
 

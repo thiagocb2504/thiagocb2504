@@ -4,19 +4,23 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ASSETS = RAIZ / "assets"
-FUNDO, TEXTO, APOIO, APAGADO, LIMA, RETICULA = "#101010", "#f2f2ef", "#858585", "#555555", "#c5f467", "#6c6c69"
-BORDA = "rgba(242,242,239,.14)"
+CREME, VINHO, PRETO, APOIO = "#f0e3d3", "#560001", "#0b0909", "#5f5148"
+FIO = "rgba(11,9,9,.22)"
+
+
+def embutir(caminho: str) -> str:
+    """Numa imagem do README nada pode vir de fora: fontes e fotos vão dentro do SVG."""
+    return base64.b64encode((ASSETS / caminho).read_bytes()).decode()
 
 
 def fontes(*nomes: str) -> str:
-    """As fontes vão dentro do SVG: numa imagem do README nada pode vir de fora."""
-    arquivos = {"Grotesk": ("space-grotesk", "300 700"), "Plex": ("ibm-plex-mono", "400")}
+    """Anton (.a) nos títulos e Newsreader (.n) no texto."""
+    arquivos = {"Anton": ("anton", "400"), "Newsreader": ("newsreader", "400 650")}
     regras = []
     for nome in nomes:
         arquivo, peso = arquivos[nome]
-        dados = base64.b64encode((ASSETS / "fontes" / f"{arquivo}.woff2").read_bytes()).decode()
-        regras.append(f"@font-face{{font-family:{nome};font-weight:{peso};src:url(data:font/woff2;base64,{dados}) format('woff2')}}")
-    return "".join(regras) + ".g{font-family:Grotesk,Arial,sans-serif}.m{font-family:Plex,ui-monospace,monospace}"
+        regras.append(f"@font-face{{font-family:{nome};font-weight:{peso};src:url(data:font/woff2;base64,{embutir(f'fontes/{arquivo}.woff2')}) format('woff2')}}")
+    return "".join(regras) + ".a{font-family:Anton,Impact,sans-serif;font-kerning:none}.n{font-family:Newsreader,Georgia,serif}"
 
 
 PARADO = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"

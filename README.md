@@ -39,6 +39,6 @@ Curso Análise e Desenvolvimento de Sistemas na Universidade Católica de Brasí
 
 <img src="assets/atividade.svg" alt="Contribuições no GitHub nos últimos 12 meses, uma linha por dia da semana, e os commits mais recentes" width="100%" />
 
-Cada linha é um dia da semana e engorda onde houve mais contribuições, no mesmo traço do retrato. Um [script em Python](scripts/atividade.py) redesenha tudo duas vezes por dia, pelo GitHub Actions.
+Cada linha é um dia da semana e engorda onde houve mais contribuições. Um [script em Python](scripts/atividade.py) redesenha tudo duas vezes por dia, pelo GitHub Actions.
 
 [Portfolio in English](https://thiagobrito.is-a.dev/en/) · [Jogar Campo Minado por aqui](campo-minado/)

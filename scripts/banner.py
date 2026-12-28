@@ -1,99 +1,69 @@
 """Desenha o banner e os botões do README. Só precisa rodar de novo se o desenho mudar.
 
-O retrato sai do mapa de luz do site: cada linha engorda onde a foto é clara. Precisa do Pillow.
 Uso: python3 scripts/banner.py
 """
-from PIL import Image
+from estilo import APOIO, CREME, PRETO, VINHO, embutir, fontes, salvar
 
-from estilo import APOIO, ASSETS, BORDA, FUNDO, LIMA, RETICULA, TEXTO, fontes, salvar
-
-L, A = 1280, 560
-ESCALA, ROSTO_X, TOPO, RAIO = 1.16, 0.77, -0.085, 138
-FACE_X, FACE_Y = 0.445, 0.385  # centro do rosto no mapa
-
-mapa = Image.open(ASSETS / "retrato-mapa.webp").convert("L")
-px = mapa.load()
-cx, cy = ROSTO_X * L, (TOPO + FACE_Y * ESCALA) * A
+L, A, MARGEM = 1280, 560, 48
+# largura de cada letra da Anton, em corpo 1: com ela, as duas linhas do nome ocupam a mesma largura
+LETRAS = {"T": 0.396, "H": 0.499, "I": 0.227, "A": 0.485, "G": 0.485, "O": 0.486, "B": 0.479, "R": 0.477}
+ALTURA = 0.86  # altura das maiúsculas da Anton, em corpo 1
 
 
-def luz(x: float, y: float) -> float:
-    k = A * ESCALA / mapa.height
-    u = (x - cx) / k + FACE_X * mapa.width
-    v = (y - TOPO * A) / k
-    if v < 0 or v >= mapa.height - 1:
-        return 0
-    u = min(max(u, 0), mapa.width - 2)
-    i, j = int(u), int(v)
-    fx, fy = u - i, v - j
-    return ((px[i, j] * (1 - fx) + px[i + 1, j] * fx) * (1 - fy) + (px[i, j + 1] * (1 - fx) + px[i + 1, j + 1] * fx) * fy) / 255
-
-
-def linhas(passo: float, gama: float, x0: float, x1: float, y0: float, y1: float, dx: float) -> list[str]:
-    saida, y = [], y0 + passo / 2
-    while y < y1:
-        xs = [x0 + i * dx for i in range(int((x1 - x0) / dx) + 2)]
-        meia = [luz(x, y) ** gama * passo * 0.46 for x in xs]
-        cima = " ".join(f"{x:.0f} {y - m:.1f}" for x, m in zip(xs, meia))
-        baixo = " ".join(f"{x:.0f} {y + m:.1f}" for x, m in zip(reversed(xs), reversed(meia)))
-        saida.append(f"M{cima} {baixo}Z")
-        y += passo
-    return saida
+def palavra(texto: str, largura: float, topo: float, atraso: float) -> tuple[str, float]:
+    """Uma linha do nome, com uma letra por vez subindo de trás da linha de base. Devolve também onde ela termina."""
+    corpo = largura / sum(LETRAS[c] for c in texto)
+    base, x, letras = topo + corpo * ALTURA, MARGEM - corpo * (0.028 if texto[0] == "B" else 0.004), []  # o vão que a letra traz à esquerda
+    for i, c in enumerate(texto):
+        letras.append(f'<text class="s" style="animation-delay:{atraso + i * .05:.2f}s" x="{x:.1f}" y="{base:.1f}">{c}</text>')
+        x += LETRAS[c] * corpo
+    recorte = f'<clipPath id="{texto}"><rect y="{topo - 4:.0f}" width="{L}" height="{base - topo + 8:.0f}"/></clipPath>'
+    return f'{recorte}<g clip-path="url(#{texto})" font-size="{corpo:.1f}">{"".join(letras)}</g>', base
 
 
 def banner() -> None:
-    margem, base = 48, 452
-    colunas = "".join(f'<path d="M{margem + i * (L - 2 * margem) / 12:.0f} 0V{base}"/>' for i in range(13))
-    grossas = "".join(
-        f'<path class="l" style="animation-delay:{i / 60 * .7 + i % 2 * .12:.2f}s" d="{d}"/>'
-        for i, d in enumerate(linhas(9, 1, 380, L, 0, base, 6))
+    largura = 450
+    thiago, fim = palavra("THIAGO", largura - 6, MARGEM, .1)
+    brito, base = palavra("BRITO", largura, fim + 12, .25)
+    foto_l = 376
+    foto_a = foto_l * 1030 / 824
+    foto_x = L - MARGEM - foto_l
+    x, direita = MARGEM + largura + 36, foto_x - 36  # a coluna do meio
+    ficha = "".join(
+        f'<path d="M{x} {168 + i * 48}H{direita}" stroke="{PRETO}" stroke-width="1.5"/>'
+        f'<text x="{x}" y="{199 + i * 48}" fill="{APOIO}">{rotulo}</text><text x="{direita}" y="{199 + i * 48}" text-anchor="end">{valor}</text>'
+        for i, (rotulo, valor) in enumerate([("Local", "Brasília, DF"), ("Coord.", "15.7939° S 47.8828° W"), ("Hoje", "CDS Solutions")])
     )
-    finas = "".join(linhas(3.5, 0.62, cx - RAIO, cx + RAIO, cy - RAIO, cy + RAIO, 3))
-    regua = "".join(f"M0 {y}H{14 if y % 90 == 0 else 7}" for y in range(18, base, 18))
-    cruzes = "".join(f"M{x - 7} {base}h14M{x} {base - 7}v14" for x in (margem, 344, 640, 936, L - margem))
-    painel = "".join(
-        f'<path d="M344 {40 + i * 34}h284" stroke="{BORDA}"/><text x="356" y="{62 + i * 34}" fill="{APOIO}">{a}</text><text x="430" y="{62 + i * 34}" fill="{TEXTO}">{b}</text>'
-        for i, (a, b) in enumerate([("Local", "Brasília, DF"), ("Coord.", "15.7939° S 47.8828° W"), ("Hoje", "CDS Solutions")])
+    estilo = fontes("Anton", "Newsreader") + (
+        ".s{animation:sobe .85s cubic-bezier(.16,1,.3,1) both}@keyframes sobe{from{transform:translateY(110%)}}"
+        ".f{animation:abre 1.1s cubic-bezier(.65,0,.15,1) .1s both}@keyframes abre{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}"
+        ".c{animation:chega .7s ease-out .7s both}@keyframes chega{from{opacity:0;transform:translateY(12px)}}"
+        ".s,.f{transform-box:fill-box}"
     )
-    estilo = fontes("Grotesk", "Plex") + (
-        ".l{animation:abre 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes abre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}"
-        ".s{animation:sobe .9s cubic-bezier(.2,.8,.2,1) both}@keyframes sobe{from{transform:translateY(110%)}}"
-        ".o{animation:surge .7s .9s ease-out both}@keyframes surge{from{opacity:0}}"
-        ".p{animation:pulsa 2.8s infinite}@keyframes pulsa{50%{opacity:.35}}"
-    )
-    corpo = f"""<defs><linearGradient id="f" x1="380" x2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
-<mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="{L}" height="{A}"><rect width="{L}" height="{A}" fill="url(#f)"/></mask>
-<clipPath id="c"><circle cx="{cx}" cy="{cy}" r="{RAIO}"/></clipPath>
-<clipPath id="t1"><rect y="140" width="{L}" height="152"/></clipPath><clipPath id="t2"><rect y="292" width="{L}" height="152"/></clipPath></defs>
-<rect width="{L}" height="{A}" fill="{FUNDO}"/><g stroke="{BORDA}">{colunas}</g><path d="{regua}" stroke="{APOIO}"/>
-<g mask="url(#k)" fill="{RETICULA}">{grossas}</g>
-<g class="o"><path d="M0 {cy:.0f}H{cx - RAIO:.0f}M{cx + RAIO:.0f} {cy:.0f}H{L}M{cx:.0f} 0V{cy - RAIO:.0f}M{cx:.0f} {cy + RAIO:.0f}V{base}" stroke="{LIMA}" opacity=".6"/>
-<circle cx="{cx}" cy="{cy}" r="{RAIO}" fill="{FUNDO}" stroke="{LIMA}" stroke-width="1.5"/><path clip-path="url(#c)" fill="{TEXTO}" d="{finas}"/></g>
-<rect x="334" y="32" width="304" height="112" fill="{FUNDO}"/><g class="m" font-size="15">
-<text x="{margem}" y="56" fill="{TEXTO}">Software Developer /</text><text x="{margem}" y="77" fill="{TEXTO}">Digital Creator</text>{painel}<path d="M344 142h284" stroke="{BORDA}"/></g>
-<g class="g" font-weight="700" font-size="186" letter-spacing="-9" fill="{TEXTO}">
-<g clip-path="url(#t1)"><text class="s" x="{margem - 6}" y="284">THIAGO</text></g>
-<g clip-path="url(#t2)"><text class="s" style="animation-delay:.12s" x="{L - margem - 50}" y="436" text-anchor="end">BRITO</text></g></g>
-<circle class="o" cx="{L - margem - 20}" cy="416" r="19" fill="{LIMA}"/>
-<rect y="{base}" width="{L}" height="{A - base}" fill="{FUNDO}"/><path d="M0 {base}H{L}" stroke="{TEXTO}" stroke-opacity=".4"/><path d="{cruzes}" stroke="{TEXTO}"/>
-<g class="g" font-size="24" fill="{TEXTO}"><text x="{margem}" y="502">Desenvolvendo soluções digitais através de tecnologia,</text><text x="{margem}" y="533">criatividade e pensamento estratégico.</text></g>
-<text class="m" x="{L - margem}" y="518" text-anchor="end" font-size="17" fill="{TEXTO}">thiagobrito.is-a.dev <tspan fill="{LIMA}">↗</tspan></text>"""
+    corpo = f"""<rect width="{L}" height="{A}" fill="{CREME}"/>
+<g class="a" fill="{VINHO}">{thiago}{brito}</g>
+<image class="f" x="{foto_x}" y="{(A - foto_a) / 2:.0f}" width="{foto_l}" height="{foto_a:.0f}" href="data:image/webp;base64,{embutir('retrato.webp')}"/>
+<g class="n c" fill="{PRETO}" font-size="19">
+<g font-size="27" font-weight="650"><text x="{x}" y="72">Software Developer /</text><text x="{x}" y="104">Digital Creator</text></g>
+{ficha}<path d="M{x} 312H{direita}" stroke="{PRETO}" stroke-width="1.5"/>
+<text x="{x}" y="{base:.0f}" font-size="24" fill="{VINHO}">thiagobrito.is-a.dev</text><path d="M{x + 214} {base - 3:.0f}l11-11m-9 0h9v9" fill="none" stroke="{VINHO}" stroke-width="2"/>
+<g font-size="26"><text x="{MARGEM}" y="468">Desenvolvendo soluções digitais através de tecnologia,</text><text x="{MARGEM}" y="501">criatividade e pensamento estratégico.</text></g></g>"""
     salvar("banner.svg", L, A, "Thiago Brito, desenvolvedor de software em Brasília", estilo, corpo)
 
 
-def botao(nome: str, texto: str, cheio: bool = False) -> None:
-    largura = round(len(texto) * 10.2 + 66)
-    cor, fundo, traco = (FUNDO, LIMA, LIMA) if cheio else (TEXTO, FUNDO, "#3c3c3b")
+def botao(nome: str, texto: str, largura: int, cheio: bool = False) -> None:
+    cor, fundo = (CREME, VINHO) if cheio else (PRETO, CREME)
     corpo = (
-        f'<rect x=".5" y=".5" width="{largura - 1}" height="47" fill="{fundo}" stroke="{traco}"/>'
-        f'<text class="g" x="18" y="30" font-size="17" font-weight="500" fill="{cor}">{texto}</text>'
-        f'<path d="M{largura - 29} 29l10-10m-8 0h8v8" fill="none" stroke="{cor if cheio else LIMA}" stroke-width="1.75"/>'
+        f'<rect width="{largura}" height="48" fill="{fundo}"/>'
+        f'<text class="a" x="18" y="32" font-size="20" letter-spacing=".4" fill="{cor}">{texto.upper()}</text>'
+        f'<path d="M{largura - 31} 29l10-10m-8 0h8v8" fill="none" stroke="{CREME if cheio else VINHO}" stroke-width="2.25"/>'
     )
-    salvar(f"{nome}.svg", largura, 48, texto, fontes("Grotesk"), corpo)
+    salvar(f"{nome}.svg", largura, 48, texto, fontes("Anton"), corpo)
 
 
 if __name__ == "__main__":
     banner()
-    botao("botao-portfolio", "Portfólio", cheio=True)
-    botao("botao-curriculo", "Currículo")
-    botao("botao-linkedin", "LinkedIn")
-    botao("botao-email", "E-mail")
+    botao("botao-portfolio", "Portfólio", 152, cheio=True)
+    botao("botao-curriculo", "Currículo", 154)
+    botao("botao-linkedin", "LinkedIn", 138)
+    botao("botao-email", "E-mail", 118)
