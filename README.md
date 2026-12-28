@@ -26,7 +26,7 @@ Curso Análise e Desenvolvimento de Sistemas na Universidade Católica de Brasí
 
 | Projeto | O que é | Feito com | |
 |:--|:--|:--|:--|
-| **[Vini Vinhos](https://thiagobrito.is-a.dev/projetos/vini-vinhos/)** | Site da loja de vinhos do meu pai, com o catálogo numa planilha | HTML, CSS, JavaScript, Google Apps Script, Cloudflare Pages | [Site](https://vinivinhos.com.br/) |
+| **[Vini Vinhos](https://thiagobrito.is-a.dev/projetos/vini-vinhos/)** | Site da loja de vinhos do meu pai, com lista de pedido pelo WhatsApp e painel para ele cuidar do catálogo | HTML, CSS, JavaScript, Google Apps Script, Cloudflare Pages | [Site](https://vinivinhos.com.br/) |
 | **[Ponto Eletrônico](https://github.com/thiagocb2504/ponto-eletronico)** | Registro de jornada para várias empresas, com login pelo rosto e painel do RH | Java 21, Spring Boot, PostgreSQL, React, TypeScript, Docker | [Demonstração](https://thiagocb2504.github.io/ponto-eletronico/) |
 | **[Doces da Manu](https://github.com/thiagocb2504/doces-da-manu-3d)** | Site de uma confeitaria de Brasília, em 2D e em 3D | Next.js, React Three Fiber, Blender, Vitest, Playwright | [3D](https://thiagocb2504.github.io/doces-da-manu-3d/) · [2D](https://thiagocb2504.github.io/doces-da-manu/) |
 | **[Perfumaria 3D](https://github.com/thiagocb2504/perfumaria-3d)** | 11 frascos modelados no Blender e uma loja de demonstração | React, Three.js, GSAP, Blender | [Site](https://thiagocb2504.github.io/perfumaria-3d/) |
